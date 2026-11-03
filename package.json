@@ -1,0 +1,39 @@
+{
+  "name": "not-supportmail",
+  "private": true,
+  "type": "module",
+  "description": "SupportMail Management Bot",
+  "scripts": {
+    "register-dev": "bun run --env-file=.env.dev ./src/register.ts",
+    "register-prod": "bun run --env-file=.env.production ./src/register.ts",
+    "build": "bun build src/index.ts --outdir ./dist --target bun",
+    "dev": "bun run build && bun run --preload ./src/utils/instrument.js --env-file=.env.dev src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "author": "supportmailapp",
+  "license": "MIT",
+  "dependencies": {
+    "@agendajs/mongo-backend": "^4.0.4",
+    "@cacheable/node-cache": "^3.1.1",
+    "@sapphire/snowflake": "^3.5.5",
+    "@sentry/bun": "^11.10.0",
+    "@sentry/cli": "^3.8.2",
+    "@tsconfig/bun": "^1.0.11",
+    "@types/bun": "^1.4.4",
+    "@types/node": "^26.6.6",
+    "agenda": "^6.2.7",
+    "dayjs": "^1.11.23",
+    "discord.js": "^14.28.0",
+    "djs-command-helper": "^4.2.2",
+    "ky": "^2.2.0",
+    "mongoose": "^9.11.4",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "bun@1.4.4",
+  "trustedDependencies": [
+    "@sentry/cli"
+  ]
+}

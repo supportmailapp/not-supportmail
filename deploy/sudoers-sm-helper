@@ -1,0 +1,10 @@
+# Template: rendered and installed by `sudo make install` (Makefile) to /etc/sudoers.d/sm-helper.
+# Lets scripts/deploy.sh control the unit without a password. Only these exact commands are
+# allowed; sudo matches the full argument list, so use these exact forms (with the .service suffix).
+
+Cmnd_Alias SM_HELPER_UNIT = \
+    /usr/bin/systemctl start sm-helper.service, \
+    /usr/bin/systemctl stop sm-helper.service, \
+    /usr/bin/systemctl restart sm-helper.service
+
+@SERVICE_USER@ ALL=(root) NOPASSWD: SM_HELPER_UNIT

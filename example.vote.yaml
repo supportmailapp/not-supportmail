@@ -1,0 +1,47 @@
+# Vote message configuration.
+# Copy this file to `vote.yaml` (git-ignored) and edit it. If `vote.yaml` is
+# missing or invalid, this example file is used instead.
+# The file is re-read when it changes: no restart needed.
+#
+# Emojis use the markdown form: <:name:id> or <a:name:id> (animated).
+
+# The message sent by the daily reminder and by /vote.
+message:
+  text: |
+    ### Support our bots!
+    You can vote on top.gg every 12 hours for each bot. Follow the links below.
+    ➡️ Some bots give you a vote role for 24 hours every time you vote.
+
+# DM sent when a user loses a vote role. Placeholders:
+#   {user}     mention of the user
+#   {bots}     mentions of the bots whose role was lost
+#   {time}     timestamp of now
+#   {command}  mention of the command that turns these DMs off
+roleLost:
+  text: |
+    **Hey {user}! You've just lost the vote role for {bots} since your last vote expired.**
+    **Your support means a lot to us — feel free to vote again to regain the role for another 24 hours!** :heart_hands:
+  footer: "-# {time} | If you don't want to receive these DMs anymore, use {command}."
+
+# Every bot gets a link button in the vote message (max 25).
+# Only bots with a `roleId` are watched for role loss (then `botId` is required).
+# Order here is the order in the message.
+bots:
+  - key: ticketon
+    label: Vote for Ticketon
+    url: https://top.gg/bot/1415608381372371047/vote
+    emoji: "<:ticketon:1567279757337301182>"
+    botId: "1415608381372371047"
+    roleId: "1440467925336064010"
+  - key: supportmail
+    label: Vote for SupportMail
+    url: https://top.gg/bot/1082707872565182614/vote
+    emoji: "<:supportmail:1567279893572485161>"
+    botId: "1082707872565182614"
+    roleId: "1114933959365763132"
+  - key: upvoteengine
+    label: Vote for UpvoteEngine
+    url: https://top.gg/bot/1435613778547834910/vote
+    emoji: "<:upvote_engine:1567280012095131708>"
+    botId: "1435613778547834910"
+    roleId: "1440468021943734322"

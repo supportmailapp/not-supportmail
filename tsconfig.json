@@ -1,0 +1,44 @@
+{
+  "extends": "@tsconfig/bun/tsconfig.json",
+  "compilerOptions": {
+    // Module resolution
+    "moduleResolution": "bundler",
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": false,
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+
+    // Target and library
+    "target": "ESNext",
+    "lib": ["ESNext"],
+
+    // File handling
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Output
+    "noEmit": true,
+    "composite": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "sourceMap": true,
+    "inlineSources": true,
+    "sourceRoot": "/",
+
+    // Type checking
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+
+    // Type resolution
+    "typeRoots": ["./types", "./node_modules/@types"],
+    "types": ["bun", "node"]
+  },
+  "include": ["src/**/*", "*.json", ".env.dev", ".env.production"],
+  "exclude": ["node_modules", "dist"]
+}

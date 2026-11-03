@@ -1,0 +1,30 @@
+# Template: rendered by `sudo make install` (Makefile), which replaces the @...@ placeholders.
+# Do not edit the copy in /etc/systemd/system; edit this file and re-run `sudo make install`.
+
+[Unit]
+Description=SupportMail Helper bot (support server automation)
+Documentation=https://github.com/supportmailapp/not-supportmail
+# Wants=, not Requires=: with Requires=, stopping mongod (e.g. a package upgrade) would stop the bot,
+# and starting mongod again would not bring it back. Mongoose reconnects on its own.
+Wants=network-online.target mongod.service
+# Valkey runs in a Docker container (shared with other projects, not managed here). Ordering after
+# docker.service only gives it a head start on boot; Bun's redis client reconnects on its own.
+After=network-online.target mongod.service docker.service
+# Keep retrying forever instead of giving up after 5 failed starts.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@SERVICE_USER@
+WorkingDirectory=@APP_DIR@
+Environment=NODE_ENV=production
+# mongod.service reports "started" before MongoDB accepts connections, so wait for the port.
+ExecStartPre=@LIBEXEC_DIR@/wait-for-mongo.sh
+ExecStart=@BUN@ run --env-file=.env.production --preload ./src/utils/instrument.js src/index.ts
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
