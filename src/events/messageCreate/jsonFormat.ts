@@ -27,6 +27,7 @@ export async function jsonFormat(message: Message) {
     const doc = await PrettyJson.create({ json });
     await message.reply(buildPrettyJsonReply(doc._id.toHexString()));
   } catch (err) {
+    console.error("[jsonFormat] failed to send formatted JSON reply:", err);
     Sentry.captureException(err, {
       extra: { channelId: message.channelId, messageId: message.id },
     });

@@ -11,7 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ### Added
 
-- JSON auto-format: in `jsonFormatChannels` (channel, parent or category IDs in `config.json`), raw JSON pasted as text gets a reply with a *Show formatted JSON* button. The button shows the repaired, indented JSON as a code block, or as `formatted.json` when too long. Stored encrypted, deleted after 30 days.
+- JSON auto-format: in `jsonFormatChannels` (channel, parent or category IDs in `config.json`), raw JSON pasted as text gets a reply with a *Show formatted JSON* button. The button shows the repaired, indented JSON as a code block, or as `formatted.json` when too long or when it contains code fences. Stored encrypted, deleted after 30 days.
 
 ## [4.0.0] - 2026-11-03
 

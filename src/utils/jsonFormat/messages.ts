@@ -49,7 +49,8 @@ export function buildPrettyJsonReply(id: string): MessageReplyOptions {
 
 export function buildPrettyJsonResponse(json: string): InteractionReplyOptions {
   const block = "```json\n" + json + "\n```";
-  if (block.length <= EMBED_DESCRIPTION_LIMIT) {
+  // A literal ``` inside the JSON would close the embed code fence early.
+  if (block.length <= EMBED_DESCRIPTION_LIMIT && !json.includes("```")) {
     return {
       flags: MessageFlags.Ephemeral,
       embeds: [new EmbedBuilder().setDescription(block)],
@@ -61,7 +62,7 @@ export function buildPrettyJsonResponse(json: string): InteractionReplyOptions {
       new ContainerBuilder()
         .addTextDisplayComponents(
           SimpleText(
-            "The formatted JSON is too long to display here, so it is attached as a file.",
+            "The formatted JSON cannot be displayed here, so it is attached as a file.",
           ),
         )
         .addFileComponents(new FileBuilder().setURL("attachment://formatted.json")),

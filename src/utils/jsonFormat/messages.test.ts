@@ -48,6 +48,14 @@ describe("buildPrettyJsonResponse", () => {
     expect(hasFlag(r.flags, MessageFlags.IsComponentsV2)).toBe(false);
     expect(hasFlag(r.flags, MessageFlags.Ephemeral)).toBe(true);
   });
+  test("short JSON containing code fence uses file", () => {
+    const json = '{"content":"use ```js\\ncode```"}';
+    const r: any = buildPrettyJsonResponse(json);
+    expect(r.embeds).toBeUndefined();
+    expect(r.files[0].name).toBe("formatted.json");
+    expect(hasFlag(r.flags, MessageFlags.IsComponentsV2)).toBe(true);
+    expect(hasFlag(r.flags, MessageFlags.Ephemeral)).toBe(true);
+  });
   test("boundary 4096 embed, 4097 file", () => {
     const at: any = buildPrettyJsonResponse("x".repeat(4096 - overhead));
     expect(at.embeds).toHaveLength(1);
