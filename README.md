@@ -41,6 +41,8 @@ Create environment files in the root directory, based on the [`.env.example`](.e
 - `.env.dev`: For development environment variables
 - `.env.production`: For production environment variables
 
+`DB_ENCRYPTION_KEY` is the AES-256-GCM key for encrypted DB fields: 64 hex chars, generate with `openssl rand -hex 32`.
+
 #### 4. Configure the bot
 
 - Invite your bot to your Discord server with the necessary permissions
