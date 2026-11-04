@@ -55,7 +55,7 @@ export async function run(ctx: Ctx) {
   const createPrompt = () => update([renderCreatePrompt(channelId)]);
 
   if (action === "discard") {
-    return update([SimpleText("Discarded.")]);
+    return ctx.deleteReply();
   }
 
   if (action === "create") {
@@ -119,7 +119,9 @@ export async function run(ctx: Ctx) {
       if (!ctx.isModalSubmit()) return;
       if (!ctx.fields.getCheckbox("confirm")) return menu(config);
       await deleteAutoPublishConfig(channelId);
-      return update([SimpleText(`Auto-publish config for <#${channelId}> deleted.`)]);
+      return update([
+        SimpleText(`Auto-publish config for <#${channelId}> deleted.`),
+      ]);
     }
   }
 }
