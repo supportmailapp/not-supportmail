@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ## [Unreleased]
 
+### Breaking
+
+- New env var `DB_ENCRYPTION_KEY` (64 hex chars, `openssl rand -hex 32`). Without it JSON auto-format stays off.
+
+### Added
+
+- JSON auto-format: in `jsonFormatChannels` (channel, parent or category IDs in `config.json`), raw JSON pasted as text gets a reply with a *Show formatted JSON* button. The button shows the repaired, indented JSON as a code block, or as `formatted.json` when too long. Stored encrypted, deleted after 30 days.
+
 ## [4.0.0] - 2026-11-03
 
 First public release. Covers everything since `v1.14.3`, including the 2.x and 3.x versions that were only ever bumped in `package.json` and never tagged.

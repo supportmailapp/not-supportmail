@@ -27,6 +27,7 @@ This document lists the bot's features grouped by area with a short description 
 
 - **`autoPublish`**: Buttons, selects and modals of the `/config auto-publish` menu (persist the channel config to DB).
 - **`bugs`**: `bugs/next`, `bugs/back` and `bugs/set` (page modal) for the paginated bug leaderboard; only the user who opened it can use them.
+- **`prettyJson`**: The *Show formatted JSON* button on JSON auto-format replies. Replies ephemerally with the stored JSON, or an "expired" message once it is gone.
 - **`notice`**: Handles the `notice/notify` button (toggle per-user notification in a thread) and `notice/create` / `notice/edit` modal submissions (persist notice to DB).
 
 **Event-driven automation**
@@ -36,6 +37,7 @@ This document lists the bot's features grouped by area with a short description 
 - **Guild member update: `joinRoles`**: Applies configured join roles after member onboarding (handles bots vs humans and caches interactions with the audit-log handler).
 - **Guild member update: `looseVoteRole`**: Detects lost vote-roles and DMs users with buttons to re-vote; respects user DM preferences stored in DB. Watched bots, roles, DM text and footer come from the vote config (`vote.yaml`); only bots with a `roleId` are watched.
 - **Message create: `autoPublish`**: Crossposts messages in configured announcement channels when allowed by the channel's DB-stored config (enabled, optional trigger users/roles, optional `@everyone` publishing). Configured via `/config auto-publish` (Manage Server).
+- **Message create: `jsonFormat`**: In `jsonFormatChannels` (channel, parent or category IDs in `config.json`), raw JSON pasted as text gets a reply (no ping) with a *Show formatted JSON* button. The button shows the repaired, indented JSON as a code block, or as `formatted.json` when too long. Stored encrypted (`DB_ENCRYPTION_KEY`, AES-256-GCM), deleted after 30 days. Stays off without the key.
 - **Message create: `autoThreads`**: Auto-create threads in configured channels using a naming schema with variables (username, date, time, etc.).
 - **Message create: `cacheForGhostPing`**: Caches message content and mention IDs (users + roles) for ghost ping detection. Entry keyed `channelId:messageId`, TTL 3 days.
 - **Message delete: `antiGhostPing`**: Fires alert when a message with cached mentions is deleted. Shows deleted content with `🗑️` header.
@@ -94,5 +96,6 @@ Short, feature-only overview of what the bot does.
 - User tracking & recognition: track bug reports and simple user stats; award/remove bug-hunter role at thresholds; auto-updating bug leaderboard.
 - Support post follow-up: remind the author after 24h of silence, auto-close the post after 48h if they do not react.
 - Voting flow: publish a configurable vote message (`vote.yaml`) daily and via `/vote`, notify users when vote roles expire, and allow opting in/out of DM notifications.
+- JSON auto-format: raw JSON pasted in configured channels gets a button that shows it repaired and indented; stored encrypted for 30 days.
 - Utilities for staff: generate invites, deep-clone channels, and small admin helpers.
 - Configurable: behavior is driven by `config.json`, `vote.yaml` (vote message, DM text, vote bots), the DB-stored auto-publish config and environment variables (channels, roles, tags, automod rule ids, etc.).
