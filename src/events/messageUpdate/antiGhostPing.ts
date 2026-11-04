@@ -9,6 +9,7 @@ import config from "../../config.js";
 import { ghostPingCache } from "../../caches/ghostPingCache.js";
 import { SimpleText } from "../../utils/main.js";
 import { ComponentsV2Flags } from "../../utils/enums.js";
+import { getChannelTreeIds, matchesChannelTree } from "../../utils/channelTree.js";
 
 export async function antiGhostPing(
   // oldMessage is frequently partial (Discord doesn't guarantee full message in cache),
@@ -43,21 +44,13 @@ export async function antiGhostPing(
   const channel = newMessage.client.channels.cache.get(data.channelId);
   if (!channel?.isSendable()) return;
 
-  const excluded = config.ghostPingExclude;
-  if (excluded.length > 0) {
-    if (excluded.includes(newMessage.channelId)) return;
-
-    const parentId = newMessage.channel.parentId;
-    if (parentId) {
-      if (excluded.includes(parentId)) return;
-
-      if (newMessage.channel.isThread()) {
-        const categoryId =
-          newMessage.guild.channels.cache.get(parentId)?.parentId;
-        if (categoryId && excluded.includes(categoryId)) return;
-      }
-    }
-  }
+  if (
+    matchesChannelTree(
+      getChannelTreeIds(newMessage.channel),
+      config.ghostPingExclude,
+    )
+  )
+    return;
 
   await channel.send({
     flags: ComponentsV2Flags,
