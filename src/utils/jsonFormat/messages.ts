@@ -31,18 +31,13 @@ export function buildPrettyJsonReply(id: string): MessageReplyOptions {
     flags: ComponentsV2Flags,
     allowedMentions: { repliedUser: false },
     components: [
-      new ContainerBuilder()
-        .addTextDisplayComponents(
-          SimpleText("here is your code, just formatted for better reading"),
-        )
-        .addActionRowComponents(
-          new ActionRowBuilder<ButtonBuilder>().addComponents(
-            new ButtonBuilder()
-              .setCustomId(`${PRETTY_JSON_PREFIX}?${id}`)
-              .setLabel("Show formatted JSON")
-              .setStyle(ButtonStyle.Secondary),
-          ),
-        ),
+      SimpleText("Here is your code, just formatted!"),
+      new ActionRowBuilder<ButtonBuilder>().setComponents(
+        new ButtonBuilder()
+          .setCustomId(`${PRETTY_JSON_PREFIX}?${id}`)
+          .setLabel("Show formatted JSON")
+          .setStyle(ButtonStyle.Secondary),
+      ),
     ],
   };
 }
@@ -65,9 +60,13 @@ export function buildPrettyJsonResponse(json: string): InteractionReplyOptions {
             "The formatted JSON cannot be displayed here, so it is attached as a file.",
           ),
         )
-        .addFileComponents(new FileBuilder().setURL("attachment://formatted.json")),
+        .addFileComponents(
+          new FileBuilder().setURL("attachment://formatted.json"),
+        ),
     ],
-    files: [new AttachmentBuilder(Buffer.from(json), { name: "formatted.json" })],
+    files: [
+      new AttachmentBuilder(Buffer.from(json), { name: "formatted.json" }),
+    ],
   };
 }
 
