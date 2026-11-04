@@ -13,11 +13,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ### Added
 
-- JSON auto-format: in `jsonFormatChannels` (channel, parent or category IDs in `config.json`), raw JSON pasted as text gets a reply with a *Show formatted JSON* button. The button shows the repaired, indented JSON as a code block, or as `formatted.json` when too long or when it contains code fences. Stored encrypted, deleted after 30 days.
+- JSON auto-format: in `jsonFormatChannels` (channel, parent or category IDs in `config.json`), raw JSON pasted as text gets a reply with a _Show formatted JSON_ button. The button shows the repaired, indented JSON as a code block, or as `formatted.json` when too long or when it contains code fences. Stored encrypted, deleted after 30 days.
 
 ### Fixed
 
-- `/config auto-publish`: *Discard* now removes the menu instead of leaving a "Discarded." message.
+- `/config auto-publish`: _Discard_ now removes the menu instead of leaving a "Discarded." message.
 
 ## [4.0.0] - 2026-11-03
 
