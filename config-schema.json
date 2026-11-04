@@ -41,6 +41,7 @@
     }
   },
   "ghostPingExclude": ["channel-id-to-exclude"],
+  "jsonFormatChannels": ["channel-or-category-id"],
   "developers": [
     {
       "id": "developer-user-id-1",

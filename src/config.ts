@@ -35,6 +35,7 @@ const config = {
   },
   developers: data.developers || [],
   ghostPingExclude: data.ghostPingExclude || [],
+  jsonFormatChannels: data.jsonFormatChannels || [],
 } as ConfigType & {
   isDev: boolean;
   autoThreadedChannels: { [key: string]: ThreadConfig };
@@ -60,6 +61,7 @@ const config = {
   };
   developers: { id: string; gender: "m" | "f" | "d" }[];
   ghostPingExclude?: string[];
+  jsonFormatChannels?: string[];
 };
 
 type ThreadConfig = {

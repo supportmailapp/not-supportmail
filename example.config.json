@@ -41,6 +41,7 @@
       "delay": 0 // Delay in seconds before the role is assigned
     }
   },
+  "jsonFormatChannels": ["channel-or-category-id"], // Channel, parent channel (covers its threads/posts) or category (covers everything inside)
   "developers": [
     {
       "id": "developer-user-id-1",
