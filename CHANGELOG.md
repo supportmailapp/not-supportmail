@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-11-04
+
 ### Breaking
 
 - New env var `DB_ENCRYPTION_KEY` (64 hex chars, `openssl rand -hex 32`). Without it JSON auto-format stays off.
@@ -12,6 +14,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 ### Added
 
 - JSON auto-format: in `jsonFormatChannels` (channel, parent or category IDs in `config.json`), raw JSON pasted as text gets a reply with a *Show formatted JSON* button. The button shows the repaired, indented JSON as a code block, or as `formatted.json` when too long or when it contains code fences. Stored encrypted, deleted after 30 days.
+
+### Fixed
+
+- `/config auto-publish`: *Discard* now removes the menu instead of leaving a "Discarded." message.
 
 ## [4.0.0] - 2026-11-03
 
@@ -60,5 +66,6 @@ First public release. Covers everything since `v1.14.3`, including the 2.x and 3
 - Duplicate post reminders.
 - No-pings automod rule check uses `NO_PINGS_RULE_IDS`.
 
-[Unreleased]: https://github.com/supportmailapp/not-supportmail/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/supportmailapp/not-supportmail/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/supportmailapp/not-supportmail/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/supportmailapp/not-supportmail/releases/tag/v4.0.0
