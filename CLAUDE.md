@@ -108,4 +108,5 @@ Support forum posts are the central object of most features. `src/models/support
 | `TAG_UNRESOLVED`                           | Bot-managed "open post" tag; set it to a moderated tag    |
 | `ROLE_THREAD_MANAGER`, `ROLE_DEVELOPER`    | Permission roles                                          |
 | `MONGO_URI`                                | MongoDB connection                                        |
+| `DB_ENCRYPTION_KEY`                        | AES-256-GCM key for encrypted DB fields (64 hex chars)    |
 | `SENTRY_DSN`                               | Error tracking (via `instrument.js` preloaded at startup) |

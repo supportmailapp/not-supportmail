@@ -25,6 +25,7 @@
     "dayjs": "^1.11.23",
     "discord.js": "^14.28.0",
     "djs-command-helper": "^4.2.2",
+    "jsonrepair": "^3.15.0",
     "ky": "^2.2.0",
     "mongoose": "^9.11.4",
     "tsx": "^4.23.15"
