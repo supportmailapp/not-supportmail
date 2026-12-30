@@ -43,6 +43,16 @@ Create environment files in the root directory, based on the [`.env.example`](.e
 
 `DB_ENCRYPTION_KEY` is the AES-256-GCM key for encrypted DB fields: 64 hex chars, generate with `openssl rand -hex 32`.
 
+For ban appeals, set `APPEALS_URL`, `APPEALS_SIGNING_KEY` (private key as base64 of its PKCS#8 DER) and `APPEAL_FORUM_CHANNEL_IDS`. Generate the key pair with:
+
+```bash
+openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out helper.pem
+openssl pkcs8 -topk8 -nocrypt -in helper.pem -outform DER | openssl base64 -A   # APPEALS_SIGNING_KEY
+openssl pkey -in helper.pem -pubout -outform DER | openssl base64 -A            # HELPER_PUBLIC_KEY of the appeals app
+```
+
+Delete `helper.pem` afterwards.
+
 #### 4. Configure the bot
 
 - Invite your bot to your Discord server with the necessary permissions

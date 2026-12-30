@@ -25,12 +25,15 @@ This document lists the bot's features grouped by area with a short description 
 
 **Components**
 
+- **`appeal`**: The buttons of the ban appeals app: `appeal/reply`, `appeal/approve`, `appeal/decline` and `appeal/retry` in the staff forum, `appeal/user-reply` in DMs. Opens a popup and forwards the input, signed, to `APPEALS_URL`, which decides everything. An optional Journal note is only posted in the thread, never forwarded. On any failure the user gets the typed text back.
 - **`autoPublish`**: Buttons, selects and modals of the `/config auto-publish` menu (persist the channel config to DB).
 - **`bugs`**: `bugs/next`, `bugs/back` and `bugs/set` (page modal) for the paginated bug leaderboard; only the user who opened it can use them.
 - **`prettyJson`**: The *Show formatted JSON* button on JSON auto-format replies. Replies ephemerally with the stored JSON, or an "expired" message once it is gone.
 - **`notice`**: Handles the `notice/notify` button (toggle per-user notification in a thread) and `notice/create` / `notice/edit` modal submissions (persist notice to DB).
 
 **Event-driven automation**
+
+None of these react to anything in the appeal forums (`APPEAL_FORUM_CHANNEL_IDS`).
 
 - **Auto-moderation: `noPings`**: Intercepts Automod pings (rules `NO_PINGS_AUTOMOD_RULE_ID` and `NO_PINGS_DEV_AUTOMOD_RULE_ID`) and sends a friendly warning/reply instead of allowing direct pings to developers/users.
 - **Audit log: `joinRoleViewer`**: Tracks role-apply audit entries to coordinate join-role application logic and prevent duplicate application.
@@ -80,7 +83,8 @@ This document lists the bot's features grouped by area with a short description 
 - **`utils/voteConfig.ts`**: Loads the vote config from `vote.yaml` (falls back to `example.vote.yaml` if missing or invalid; re-read on change, no restart). Builds the vote message and link buttons, lists role-watched bots, fills `{placeholder}` templates.
 - **`utils/agendaHelper.ts`**: Schedule/cancel/reschedule helpers for the post reminder and auto-close jobs; delay constants `POST_REMINDER_DELAY_HOURS` and `POST_AUTOCLOSE_DELAY_HOURS`.
 - **`utils/duration.ts`**: Duration formatting via `Temporal.Duration#toLocaleString` (replaces `humanize-duration`).
-- **`utils/commandHelper.ts`**: Command mention lookup and registration helpers.
+- **`utils/commandHelper.ts`**: Command registration helpers. Registers every command for servers only.
+- **`utils/appeals/`**: Signed client for the appeals app, popups and texts of the appeal buttons, and the check that keeps event listeners out of the appeal forums.
 - **`utils/enums.ts`**: Common message-flag constants used across replies.
 - **`utils/instrument.js`**: Sentry initialization and instrumentation for error tracking (preloaded at startup).
 - **`commands/utils/adminSend.ts`**: Admin helper placeholder used by `/admin send`.

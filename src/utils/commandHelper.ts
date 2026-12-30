@@ -86,6 +86,17 @@ const Routes = {
 };
 
 /**
+ * What Discord gets for a command: for servers only (`integration_types: [0]`).
+ *
+ * Without the field, Discord takes the installation types of the app itself. This app can also be
+ * installed by users (so that appeals can DM them), and they would all get `/admin` as a bonus.
+ */
+const commandBody = (data: any) => ({
+  ...(typeof data.toJSON === "function" ? data.toJSON() : data),
+  integration_types: [0],
+});
+
+/**
  * Create, update and delete global and guild application commands.
  *
  * To update guild-specific commands correctly, make sure the bot is logged in.\
@@ -134,11 +145,11 @@ export async function deployCommands(
 
       if ((command.guildIds || []).length > 0) {
         privateCommands.push({
-          data: command.data,
+          data: commandBody(command.data),
           guildIds: command.guildIds,
         });
       } else {
-        commands.push(command.data);
+        commands.push(commandBody(command.data));
       }
     }
 

@@ -5,6 +5,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ## [Unreleased]
 
+### Breaking
+
+- New env vars `APPEALS_URL`, `APPEALS_SIGNING_KEY` and `APPEAL_FORUM_CHANNEL_IDS` for ban appeals. Without the first two, the appeal buttons answer with an error. Without the third, the bot's message features also read the appeal forums.
+- Run `bun run register-prod` **before** enabling user install for the app. Otherwise everyone who installs it gets all commands.
+
+### Added
+
+- Ban appeals: the _Reply_, _Approve_, _Decline_ and _Retry_ buttons in the staff forum and the _Reply_ button in DMs. Approve and Decline can also post a Journal note in the thread. If something fails, you get your text back.
+
+### Changed
+
+- Commands are registered for servers only, not for user installs.
+- Ghost ping alerts, JSON formatting, auto-publish, auto-threads, flag removal, support post handling and the no-pings reply skip the appeal forums.
+
 ## [4.1.0] - 2026-11-04
 
 ### Breaking

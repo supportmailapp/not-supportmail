@@ -17,7 +17,7 @@ bun run register-dev       # Register to dev guild (uses .env.dev)
 bun run register-prod      # Register globally (uses .env.production)
 ```
 
-Unit tests: `bun test` (`src/utils/autoPublish/*.test.ts`). Use `bun typecheck` for validation.
+Unit tests: `bun test`. Do not put test files into `src/commands/`, `src/components/` or `src/events/`: every `.ts` file there is loaded as a module. Use `bun typecheck` for validation.
 
 ## Changelog and releases
 
@@ -59,6 +59,15 @@ At startup, the bot dynamically scans and loads three module types from their di
 ### Custom ID routing
 
 Component interactions use a structured custom ID: `prefix/path?param1/param2`. The `parseCustomId()` utility in `src/utils/main.ts` parses these. Handlers are matched by prefix.
+
+### Ban appeals
+
+`src/components/appeal.ts` relays the buttons of the appeals app (`appeal/<action>?<appeal number>`) and holds no rules of its own: `src/utils/appeals/client.ts` signs a `HelperInteraction` (`@supportmailapp/shared`) and sends it to `APPEALS_URL`.
+
+- The Journal note is never sent to `appeals`. It is posted in the thread before the decision (which locks the thread) and deleted if the decision fails.
+- Typed text never goes to Sentry or a log. Report failures with `reportFailure`, never `captureException(error)`: a `DiscordAPIError` holds the request body.
+- `src/index.ts` keeps every event listener out of the forums in `APPEAL_FORUM_CHANNEL_IDS` (`isAppealForumEvent`). A listener registered elsewhere has to check that itself.
+- `deployCommands` sets `integration_types: [0]`, because users can install the app to get appeal DMs.
 
 ### Configuration
 
@@ -110,4 +119,6 @@ Support forum posts are the central object of most features. `src/models/support
 | `ROLE_THREAD_MANAGER`, `ROLE_DEVELOPER`    | Permission roles                                          |
 | `MONGO_URI`                                | MongoDB connection                                        |
 | `DB_ENCRYPTION_KEY`                        | AES-256-GCM key for encrypted DB fields (64 hex chars)    |
+| `APPEALS_URL`, `APPEALS_SIGNING_KEY`       | Ban appeals app and the private key for signed calls      |
+| `APPEAL_FORUM_CHANNEL_IDS`                 | Staff forums of appeals, ignored by all event listeners   |
 | `SENTRY_DSN`                               | Error tracking (via `instrument.js` preloaded at startup) |

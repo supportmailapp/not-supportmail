@@ -9,6 +9,7 @@ import { parseCustomId } from "./utils/main.js";
 import { ComponentsV2Flags, EphemeralV2Flags } from "./utils/enums.js";
 
 import { client } from "./client.js";
+import { isAppealForumEvent, parseForumIds } from "./utils/appeals/ignore.js";
 import { loadAutoPublishConfigs } from "./utils/autoPublish/store.js";
 import {
   initializeAgenda,
@@ -20,6 +21,7 @@ let commands = new Collection<string, any>();
 let components = new Collection<string, any>();
 let eventListeners = new Map<string, string[]>();
 const FILE_EXTENSION = ".ts";
+const APPEAL_FORUM_IDS = parseForumIds(Bun.env.APPEAL_FORUM_CHANNEL_IDS);
 
 async function loadCommands() {
   const newCommands = new Collection<string, () => Promise<any>>();
@@ -109,7 +111,10 @@ async function loadEvents() {
         for (const key in fileExports) {
           const exported = fileExports[key];
           if (typeof exported === "function") {
-            client.on(event, (...args) => exported(...args));
+            client.on(event, (...args) => {
+              if (isAppealForumEvent(args, APPEAL_FORUM_IDS)) return;
+              return exported(...args);
+            });
             if (!eventListeners.has(event)) eventListeners.set(event, []);
             eventListeners.get(event)!.push(file);
           } else {
