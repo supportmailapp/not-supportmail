@@ -62,7 +62,7 @@ Component interactions use a structured custom ID: `prefix/path?param1/param2`. 
 
 ### Ban appeals
 
-`src/components/appeal.ts` relays the buttons of the appeals app (`appeal/<action>?<appeal number>`) and holds no rules of its own: `src/utils/appeals/client.ts` signs a `HelperInteraction` (`@supportmailapp/shared`) and sends it to `APPEALS_URL`.
+`src/components/appeal.ts` relays the buttons and overflow menu items (needs discord.js 14.29 or newer) of the appeals app (`appeal/<action>?<appeal number>`) and holds no rules of its own: `src/utils/appeals/client.ts` signs a `HelperInteraction` (`@supportmailapp/shared`) and sends it to `APPEALS_URL`.
 
 - The Journal note is never sent to `appeals`. It is posted in the thread before the decision (which locks the thread) and deleted if the decision fails.
 - Typed text never goes to Sentry or a log. Report failures with `reportFailure`, never `captureException(error)`: a `DiscordAPIError` holds the request body.

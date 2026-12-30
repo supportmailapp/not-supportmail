@@ -12,7 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 
 ### Added
 
-- Ban appeals: the _Reply_, _Approve_, _Decline_ and _Retry_ buttons in the staff forum and the _Reply_ button in DMs. Approve and Decline can also post a Journal note in the thread. If something fails, you get your text back.
+- Ban appeals: the _Reply_, _Approve_, _Decline_ and _Retry_ buttons in the staff forum and the _Reply_ button in DMs. Every message of the conversation in the thread also has a menu with _Approve_ and _Decline_. Both can also post a Journal note in the thread. If something fails, you get your text back.
 
 ### Changed
 

@@ -1,5 +1,9 @@
 import type { HelperResponse } from "@supportmailapp/shared/types";
-import type { ButtonInteraction, ModalSubmitInteraction } from "discord.js";
+import type {
+  ButtonInteraction,
+  MenuActionItemInteraction,
+  ModalSubmitInteraction,
+} from "discord.js";
 import { reportFailure, sendToAppeals } from "../utils/appeals/client.js";
 import {
   buildFailure,
@@ -12,10 +16,13 @@ import {
 import { ComponentsV2Flags, EphemeralFlags } from "../utils/enums.js";
 import { buildErrorMessage } from "../utils/main.js";
 
-/** The buttons that `appeals` puts under its messages, and their popups. */
+/** The buttons and menu items that `appeals` puts on its messages, and their popups. */
 export const prefix = "appeal";
 
-type AppealInteraction = ButtonInteraction | ModalSubmitInteraction;
+type AppealInteraction =
+  | ButtonInteraction
+  | MenuActionItemInteraction
+  | ModalSubmitInteraction;
 
 /** Never throws: the router gives errors to Sentry as they are, with what was typed. */
 export async function run(ctx: AppealInteraction) {

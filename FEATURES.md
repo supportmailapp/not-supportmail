@@ -25,7 +25,7 @@ This document lists the bot's features grouped by area with a short description 
 
 **Components**
 
-- **`appeal`**: The buttons of the ban appeals app: `appeal/reply`, `appeal/approve`, `appeal/decline` and `appeal/retry` in the staff forum, `appeal/user-reply` in DMs. Opens a popup and forwards the input, signed, to `APPEALS_URL`, which decides everything. An optional Journal note is only posted in the thread, never forwarded. On any failure the user gets the typed text back.
+- **`appeal`**: The buttons and overflow menus of the ban appeals app: `appeal/reply`, `appeal/approve`, `appeal/decline` and `appeal/retry` in the staff forum, `appeal/user-reply` in DMs. Opens a popup and forwards the input, signed, to `APPEALS_URL`, which decides everything. An optional Journal note is only posted in the thread, never forwarded. On any failure the user gets the typed text back.
 - **`autoPublish`**: Buttons, selects and modals of the `/config auto-publish` menu (persist the channel config to DB).
 - **`bugs`**: `bugs/next`, `bugs/back` and `bugs/set` (page modal) for the paginated bug leaderboard; only the user who opened it can use them.
 - **`prettyJson`**: The *Show formatted JSON* button on JSON auto-format replies. Replies ephemerally with the stored JSON, or an "expired" message once it is gone.
