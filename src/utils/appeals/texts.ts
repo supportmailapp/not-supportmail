@@ -8,6 +8,7 @@ import {
 } from "discord.js";
 import { ComponentsV2Flags } from "../enums.js";
 import { parseCustomId, SimpleText } from "../main.js";
+import { type Locale, userTexts } from "./userTexts.js";
 
 // The popups and messages of the appeal buttons. `appeals` builds the buttons, with the custom ID
 // `appeal/<action>?<appeal number>`. Each popup carries the ID of its button.
@@ -41,12 +42,7 @@ const POPUPS: Record<
     hint: "Sent to the appellant with the decision.",
     note: true,
   },
-  "user-reply": {
-    title: (id) => `Appeal #${id}`,
-    label: "Your message",
-    hint: "The team reads it in your appeal.",
-    note: false,
-  },
+  "user-reply": { ...userTexts("en"), note: false },
 };
 
 export function parseAppealId(
@@ -64,8 +60,12 @@ export function buildPopup(
   customId: string,
   action: PopupAction,
   appealId: number,
+  locale: Locale = "en",
 ): ModalBuilder {
-  const { title, label, hint, note } = POPUPS[action];
+  const { title, label, hint, note } =
+    action === "user-reply"
+      ? { ...userTexts(locale), note: false }
+      : POPUPS[action];
   const popup = new ModalBuilder()
     .setCustomId(customId)
     .setTitle(title(appealId))
@@ -139,9 +139,12 @@ export function buildFailure(
   error: string,
   message: string | null,
   note: string | null,
+  locale: Locale = "en",
 ) {
   const texts = [`:x: ${error.slice(0, ERROR_MAX)}`];
-  if (message) texts.push("-# Your message:", ...asTyped(message));
+  if (message) {
+    texts.push(`-# ${userTexts(locale).yourMessage}`, ...asTyped(message));
+  }
   if (note) texts.push("-# Your Journal note:", ...asTyped(note));
   return build(Colors.DarkRed, texts);
 }

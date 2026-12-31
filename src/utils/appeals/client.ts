@@ -4,6 +4,7 @@ import type {
   HelperInteraction,
   HelperResponse,
 } from "@supportmailapp/shared/types";
+import { type Locale, userTexts } from "./userTexts.js";
 
 const PATH = "/api/discord";
 /** An approval while the bot's API is down takes `appeals` more than 20 seconds. */
@@ -31,14 +32,16 @@ function readResponse(value: unknown): HelperResponse | null {
   return null;
 }
 
-/** Brings what someone did in Discord to `appeals`. Never throws. */
+/** Brings what someone did in Discord to `appeals`. Never throws. `locale` is for its own errors. */
 export async function sendToAppeals(
   interaction: HelperInteraction,
+  locale: Locale = "en",
 ): Promise<HelperResponse> {
+  const { unreachable, noAnswer } = userTexts(locale);
   const { APPEALS_URL, APPEALS_SIGNING_KEY } = Bun.env;
   if (!APPEALS_URL || !APPEALS_SIGNING_KEY) {
     reportFailure("config", { name: "missing" });
-    return failure("Appeals cannot be reached from here right now.");
+    return failure(unreachable);
   }
 
   let step = "signature";
@@ -67,10 +70,8 @@ export async function sendToAppeals(
   } catch (error) {
     reportFailure(step, error);
     if (step === "signature") {
-      return failure("Appeals cannot be reached from here right now.");
+      return failure(unreachable);
     }
   }
-  return failure(
-    "There was no usable answer. It may have arrived anyway, so please check the appeal before you try again.",
-  );
+  return failure(noAnswer);
 }

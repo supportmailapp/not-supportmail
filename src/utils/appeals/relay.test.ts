@@ -80,6 +80,7 @@ function fake(customId: string, fields?: Record<string, string>) {
     id: "111",
     customId,
     user: { id: "222" },
+    locale: "de",
     channelId: "333",
     channel: {
       isSendable: () => true,
@@ -328,6 +329,52 @@ describe("a sent popup", () => {
     });
     await run();
     expect(texts(ctx.answer)).toContain("could not be removed");
+  });
+});
+
+describe("an appellant", () => {
+  test("gets the popup in their language", async () => {
+    const { ctx, run } = fake("appeal/user-reply?42");
+    await run();
+    expect(ctx.modal.title).toBe("Einspruch #42");
+  });
+
+  test("staff get theirs in English", async () => {
+    const { ctx, run } = fake("appeal/reply?42");
+    await run();
+    expect(ctx.modal.title).toBe("Reply to appeal #42");
+  });
+
+  test.each([
+    ["appeal/user-reply?x", "Diese Schaltfl\u00e4che funktioniert nicht mehr."],
+    ["appeal/reply?x", "This button no longer works."],
+  ])("pressing the dead button %s is told so", async (id, expected) => {
+    const { ctx, run } = fake(id);
+    await run();
+    expect(texts(ctx.answer)).toContain(expected);
+  });
+
+  test("gets the error and the heading in their language", async () => {
+    fails(new Error("down"));
+    const { ctx, run } = fake("appeal/user-reply?42", { message: TEXT });
+    await run();
+    expect(texts(ctx.answer)).toContain("Es kam keine brauchbare Antwort.");
+    expect(texts(ctx.answer)).toContain("-# Deine Nachricht:");
+    expect(texts(ctx.answer)).toContain(TEXT);
+  });
+
+  test("is told in their language that appeals is not configured", async () => {
+    const url = Bun.env.APPEALS_URL;
+    delete Bun.env.APPEALS_URL;
+    try {
+      const { ctx, run } = fake("appeal/user-reply?42", { message: TEXT });
+      await run();
+      expect(texts(ctx.answer)).toContain(
+        "Einspr\u00fcche sind von hier aus gerade nicht erreichbar.",
+      );
+    } finally {
+      Bun.env.APPEALS_URL = url;
+    }
   });
 });
 
